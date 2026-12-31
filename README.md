@@ -53,6 +53,17 @@ Without `repository`, the one in your configuration is used. `show` can be `full
 
 Badges are live images from the Kobi service, so it receives your visitors' IP addresses.
 
+## Size
+
+The pill and badges follow the font size of the text around them. The pill's text is half that size, in the same typeface, and a badge is twice that size in height, which is half of its original size. The words in a badge are part of the image, so they keep their own typeface and are very small: `show: score` or `show: human` is the easiest to read.
+
+To change a size, set it in your theme's CSS:
+
+```css
+.kobi-pill.kobi-pill { font-size: .75em }
+a.kobi-badge img { height: 3em }
+```
+
 ## Show a signed certificate
 
 1. With [Kobi Core](https://github.com/whoamimi/kobi#readme) installed, make a certificate in the site's `public` folder, and save your public key:

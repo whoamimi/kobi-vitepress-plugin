@@ -1,5 +1,7 @@
 const MASCOT = '<svg class="kobi-mascot" viewBox="0 0 104 112" aria-hidden="true"><g fill="none" stroke="#081028" stroke-width="8"><circle cx="50" cy="26" r="21"/><circle cx="74.7" cy="44" r="21"/><circle cx="65.3" cy="73" r="21"/><circle cx="34.7" cy="73" r="21"/><circle cx="25.3" cy="44" r="21"/></g><g fill="#F2F6FF"><circle cx="50" cy="26" r="21"/><circle cx="74.7" cy="44" r="21"/><circle cx="65.3" cy="73" r="21"/><circle cx="34.7" cy="73" r="21"/><circle cx="25.3" cy="44" r="21"/><circle cx="50" cy="52" r="26"/></g><path d="M41 46Q38 52 41 58M59 46Q62 52 59 58" fill="none" stroke="#081028" stroke-width="4" stroke-linecap="round"/></svg>';
 
+// The pill and badges are sized in em, so they follow the font size of the text around them: the pill's text is
+// half of it, and a badge, drawn 65px high for 16px text, is shown at half that. The certificate card is for reading.
 export const CSS = `
 .kobi{--ink:#0b1230;--soft:#46527a;--line:#1752c9;--rule:#d3ddf5;--paper:#fff;box-sizing:border-box;color:var(--ink);background:var(--paper);box-shadow:0 0 0 1px var(--rule);outline:1.5px dashed var(--line);outline-offset:-6px;text-align:start;overflow-wrap:anywhere}
 .dark .kobi{--ink:#f2f5ff;--soft:#a9b6e0;--line:#4d86ff;--rule:#24336f;--paper:#0f1b46}
@@ -7,10 +9,11 @@ export const CSS = `
 .kobi dt{color:var(--soft);font-size:12px;font-weight:500;line-height:1.4}
 .kobi dd{font-weight:700;line-height:1.3}
 .kobi-mascot{flex:none;width:36px;height:39px}
-.kobi-pill{display:flex;width:fit-content;max-width:100%;align-items:center;gap:14px;margin:20px 0;padding:14px 24px 14px 18px;border-radius:36px}
-.kobi-pill dl{display:flex;flex-wrap:wrap;gap:8px 0}
-.kobi-pill dl>div{padding-inline:14px;border-inline-start:1.5px solid var(--line)}
-.kobi-pill dd{font-size:15px}
+.kobi-pill{display:flex;width:fit-content;max-width:100%;align-items:center;gap:1em;margin:2.5em 0;padding:.9em 1.6em .9em 1.2em;border-radius:5em;outline-offset:-.5em;font-size:.5em}
+.kobi-pill .kobi-mascot{width:2.4em;height:2.6em}
+.kobi-pill dl{display:flex;flex-wrap:wrap;gap:.5em 0}
+.kobi-pill dl>div{padding-inline:1em;border-inline-start:1.5px solid var(--line)}
+.kobi-pill dt,.kobi-pill dd{font-size:1em}
 .kobi-card{margin:24px 0;padding:clamp(22px,5vw,32px);border-radius:28px;font-size:15px;line-height:1.5}
 .kobi-card header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
 .kobi-card header>div{min-width:0}
@@ -22,10 +25,9 @@ export const CSS = `
 .kobi-card .kobi-note+.kobi-note{padding-top:6px;border:0}
 .kobi.kobi-card p{margin:0;line-height:1.5}
 .kobi-card a{color:var(--line);text-decoration:underline}
-.kobi-badge{display:inline-block;margin:16px 0}
-.kobi-badge img{display:block;max-width:100%;height:auto}
+.kobi-badge{display:inline-block}
+.kobi-badge img{display:block;width:auto;max-width:100%;height:2em;object-fit:contain}
 .dark .kobi-badge .kobi-light,html:not(.dark) .kobi-badge .kobi-dark{display:none}
-@media(max-width:480px){.kobi-pill{gap:8px;padding:14px 16px 14px 14px}.kobi-pill .kobi-mascot{width:26px;height:28px}.kobi-pill dl>div{padding-inline:8px}.kobi-pill dt{font-size:11px}.kobi-pill dd{font-size:13px}}
 `;
 
 const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
