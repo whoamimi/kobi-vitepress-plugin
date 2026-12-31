@@ -13,6 +13,11 @@ export interface KobiOptions {
 
 /** Adds Kobi to a VitePress configuration. */
 export function withKobi<T extends UserConfig<any>>(config: T, options?: KobiOptions): T;
+export function withKobi<T extends UserConfig<any>>(config: Promise<T>, options?: KobiOptions): Promise<T>;
+export function withKobi<T extends UserConfig<any>>(
+  config: (...args: any[]) => T | Promise<T>,
+  options?: KobiOptions
+): (...args: any[]) => Promise<T>;
 
 /** Checks a certificate file without contacting Kobi. It cannot know about revocations. */
 export function verifyBundle(
