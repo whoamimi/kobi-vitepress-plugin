@@ -1,0 +1,323 @@
+{
+ "schema": "https://github.com/whoamimi/kobi/bundle/v1",
+ "envelope": {
+  "payloadType": "application/vnd.in-toto+json",
+  "payload": "eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJzdWJqZWN0IjpbeyJuYW1lIjoiZ2l0Ondob2FtaW1pL2tvYmktZ2l0aHViLWFwcCIsImRpZ2VzdCI6eyJnaXRDb21taXQiOiI3MmEwODI3NzNkZGQzMmQ0N2Q1YjRhN2MzN2M0NjY3NTkwZmY2ZmM5In19XSwicHJlZGljYXRlVHlwZSI6Imh0dHBzOi8vZ2l0aHViLmNvbS93aG9hbWltaS9rb2JpL2NlcnRpZmljYXRlL3YxIiwicHJlZGljYXRlIjp7ImlkIjoiS09CSS0yMDI2LTEyMzEtMUQ3ODUyNTM3QTRFIiwiaXNzdWVkQXQiOiIyMDI2LTEyLTMxVDE2OjQ4OjU3WiIsImlzc3VlciI6eyJuYW1lIjoiS29iaSIsInVybCI6bnVsbCwia2V5SWQiOiJjMjZiNWE2N2Q4MmVkMTdhOGVhZTVhYzU2N2RiZWQwZGUwZTdjMjVhOTVmNTliZWEzMTM4ZTVlYjAyNmQyZTM5In0sInNvZnR3YXJlIjp7Im5hbWUiOiJrb2JpLWNvcmUiLCJ2ZXJzaW9uIjoiMC4xLjAifSwicmVwb3NpdG9yeSI6eyJwcm92aWRlciI6ImxvY2FsLWdpdCIsIm5hbWUiOiJ3aG9hbWltaS9rb2JpLWdpdGh1Yi1hcHAiLCJ1cmwiOm51bGwsImJyYW5jaCI6Im1haW4iLCJjb21taXQiOiI3MmEwODI3NzNkZGQzMmQ0N2Q1YjRhN2MzN2M0NjY3NTkwZmY2ZmM5In0sIndpbmRvdyI6eyJjb21taXRzIjo4LCJ0cnVuY2F0ZWQiOmZhbHNlLCJzYW1wbGVkIjo4fSwiZXZpZGVuY2UiOnsic2NoZW1hIjoiaHR0cHM6Ly9naXRodWIuY29tL3dob2FtaW1pL2tvYmkvZXZpZGVuY2UvdjEiLCJkaWdlc3QiOnsic2hhMjU2IjoiNzRkYjIxZjBhMWZkYmE3OWJkMTliNTM4ODliMjMzYjRlOTEzYTJlNzNiNzVlY2ExZWY3ZGVmMGU4NWE3ZTA5NCJ9fSwidHJ1c3QiOnsiY3J5cHRvZ3JhcGhpY0ludGVncml0eSI6eyJzdGF0dXMiOiJjb21taXR0ZWQiLCJzdGF0ZW1lbnQiOiJUaGlzIGNlcnRpZmljYXRlIGNvbW1pdHMgdG8gdGhlIGV2aWRlbmNlIGRpZ2VzdCBhYm92ZS4gV2hldGhlciBib3RoIGFyZSBpbnRhY3QgaXMgZGVjaWRlZCBlYWNoIHRpbWUgdGhleSBhcmUgdmVyaWZpZWQsIG5vdCBieSB0aGUgY2VydGlmaWNhdGUgaXRzZWxmLiIsImluY29uc2lzdGVudFJlY29yZHMiOjB9LCJpZGVudGl0eVZlcmlmaWNhdGlvbiI6eyJzdGF0dXMiOiJub3RfdmVyaWZpZWQiLCJjb21taXRzIjo4LCJzaWduZWRCeUNvbW1pdHRlciI6MCwic2lnbmVkQnlQbGF0Zm9ybSI6MCwiYWNjb3VudExpbmtlZE9ubHkiOjgsInVubGlua2VkIjowLCJzdGF0ZW1lbnQiOiJBIHNpZ25hdHVyZSBzaG93cyB3aGljaCBjcmVkZW50aWFsIGNyZWF0ZWQgYSBjb21taXQsIGFuZCBhIGxpbmtlZCBhY2NvdW50IHNob3dzIHdoaWNoIGFjY291bnQgY2xhaW1zIHRoZSBhdXRob3IncyBlbWFpbCBhZGRyZXNzLiBOZWl0aGVyIHNob3dzIHRoYXQgdGhlIHBlcnNvbiB3cm90ZSB0aGUgY29udGVudC4ifSwiY29udHJpYnV0aW9uQXR0cmlidXRpb24iOnsic3RhdHVzIjoiZXZhbHVhdGVkIiwibWV0aG9kIjp7Im5hbWUiOiJrb2JpLWRlY2xhcmVkLWV2aWRlbmNlIiwidmVyc2lvbiI6IjEuMCJ9LCJjb3VudHMiOnsiaHVtYW4iOjEsImFzc2lzdGVkIjo3LCJhaSI6MCwidW5rbm93biI6MCwiYXV0b21hdGlvbiI6MCwibWVyZ2UiOjB9LCJodW1hblNoYXJlIjowLjU2MjUsImh1bWFuU2hhcmVSYW5nZSI6eyJsb3ciOjAuNTYyNSwiaGlnaCI6MC41NjI1fSwibGluZXMiOnsiaHVtYW4iOjEsImFzc2lzdGVkIjoyODg3LCJhaSI6MCwidW5rbm93biI6MH0sImxpbmVIdW1hblNoYXJlIjowLjUwMDE3MzEzMDE5MzkwNTksImV2aWRlbmNlUXVhbGl0eSI6eyJhY2NvdW50IjowLCJkZWNsYXJlZCI6NywiaW5mZXJyZWQiOjEsIm5vbmUiOjB9LCJjb25maWRlbmNlIjoiTG93IiwibGltaXRhdGlvbnMiOlsiS29iaSByZWFkcyBkZWNsYXJlZCBldmlkZW5jZS4gQUkgdXNlIHRoYXQgbm9ib2R5IHJlY29yZGVkIGFwcGVhcnMgYXMgaHVtYW4uIiwiQ29tbWl0IGF1dGhvcnMgYW5kIHRyYWlsZXJzIGNhbiBiZSBmb3JnZWQgYnkgYW55b25lIHdobyBjYW4gcHVzaC4iLCJBSS1hc3Npc3RlZCBjb21taXRzIGNvdW50IGhhbGYgdG8gZWFjaCBzaWRlLCB3aGF0ZXZlciB0aGUgcmVhbCBwcm9wb3J0aW9uIHdhcy4iLCJTaGFyZXMgY291bnQgY29tbWl0cywgbm90IGVmZm9ydCwgaW1wb3J0YW5jZSBvciBvcmlnaW5hbGl0eS4iXX0sImZhY3R1YWxDb3JyZWN0bmVzcyI6eyJzdGF0dXMiOiJub3RfZXZhbHVhdGVkIiwic3RhdGVtZW50IjoiS29iaSBoYXMgbm90IGFzc2Vzc2VkIHdoZXRoZXIgdGhlIGNvbnRlbnQgaXMgYWNjdXJhdGUsIHZhbGlkIG9yIHJlcHJvZHVjaWJsZS4gT25seSBhbiBpbmRlcGVuZGVudCBldmFsdWF0aW9uLCByZWNvcmRlZCBhcyBhbiBhdHRlc3RhdGlvbiwgY2FuIGNoYW5nZSB0aGlzLiJ9fSwidHJhY2VhYmlsaXR5Ijp7InNjb3JlIjo4LjcsInN0YXR1cyI6Ik5lZWRzIHJldmlldyIsImNvbmZpZGVuY2UiOiJMb3ciLCJzaWduYWxzIjpbeyJpZCI6ImF0dHJpYnV0aW9uIiwibGFiZWwiOiJBdHRyaWJ1dGFibGUgYXV0aG9yc2hpcCIsIndlaWdodCI6MzAsInZhbHVlIjoxLjAsImRldGFpbCI6Ijggb2YgOCBjb21taXRzIn0seyJpZCI6ImFjY291bnRhYmlsaXR5IiwibGFiZWwiOiJBY2NvdW50YWJsZSBodW1hbiBvbiBBSSB3b3JrIiwid2VpZ2h0IjoyNSwidmFsdWUiOjEuMCwiZGV0YWlsIjoiNyBvZiA3IEFJIGNvbW1pdHMifSx7ImlkIjoicmV2aWV3IiwibGFiZWwiOiJNZXJnZWQgdGhyb3VnaCBwdWxsIHJlcXVlc3RzIiwid2VpZ2h0IjoyNSwidmFsdWUiOjAuODc1LCJkZXRhaWwiOiI3IG9mIDggY29tbWl0cyJ9LHsiaWQiOiJzaWduYXR1cmVzIiwibGFiZWwiOiJWZXJpZmllZCBzaWduYXR1cmVzIiwid2VpZ2h0IjoxMCwidmFsdWUiOjAuMCwiZGV0YWlsIjoiMCBvZiA4IGNvbW1pdHMifSx7ImlkIjoiaW50ZWdyaXR5IiwibGFiZWwiOiJDb25zaXN0ZW50IHJlY29yZHMiLCJ3ZWlnaHQiOjEwLCJ2YWx1ZSI6MS4wLCJkZXRhaWwiOiI4IG9mIDggY29tbWl0cyJ9XSwiZmxhZ3MiOltdfSwidG9vbHMiOlt7Im5hbWUiOiJDbGF1ZGUiLCJjb21taXRzIjo3fV0sImNvbnRyaWJ1dG9ycyI6W3siYWNjb3VudCI6Indob2FtaW1pIiwiY29tbWl0cyI6OCwiaHVtYW4iOjEsImFzc2lzdGVkIjo3LCJhaSI6MCwidW5rbm93biI6MH1dLCJkb2N1bWVudHMiOlt7InBhdGgiOiJSRUFETUUubWQiLCJjb21taXRzIjo2LCJyZWNlbnQiOlsiaHVtYW4iLCJhc3Npc3RlZCIsImFzc2lzdGVkIiwiYXNzaXN0ZWQiLCJhc3Npc3RlZCIsImFzc2lzdGVkIl0sImh1bWFuU2hhcmUiOjAuNTgzMzMzMzMzMzMzMzMzNH0seyJwYXRoIjoibWFya2V0cGxhY2UvbGlzdGluZy5tZCIsImNvbW1pdHMiOjMsInJlY2VudCI6WyJhc3Npc3RlZCIsImFzc2lzdGVkIiwiYXNzaXN0ZWQiXSwiaHVtYW5TaGFyZSI6MC41fV0sImFnZW50Qm91bmRhcnkiOm51bGwsImJlbmNobWFya3MiOlt7ImlkIjoiYXR0cmlidXRpb24iLCJsYWJlbCI6IkNvbnRyaWJ1dGlvbiBhdHRyaWJ1dGlvbiIsInRhc2siOiJDb3JyZWN0bHkgYXR0cmlidXRlIGRvY3VtZW50IG1vZGlmaWNhdGlvbnMiLCJtZXRyaWMiOiJNYWNybyBGMSIsImxvd2VySXNCZXR0ZXIiOmZhbHNlLCJyZXN1bHRzIjpbXSwiY2FzZXMiOjAsInN0YXRlIjoibm90IGV2YWx1YXRlZCJ9LHsiaWQiOiJwcm92ZW5hbmNlIiwibGFiZWwiOiJQcm92ZW5hbmNlIHByZXNlcnZhdGlvbiIsInRhc2siOiJQcmVzZXJ2ZSBhdHRyaWJ1dGlvbiB0aHJvdWdoIGRvY3VtZW50IHRyYW5zZm9ybWF0aW9ucyIsIm1ldHJpYyI6IlJldGVudGlvbiByYXRlIiwibG93ZXJJc0JldHRlciI6ZmFsc2UsInJlc3VsdHMiOltdLCJjYXNlcyI6MCwic3RhdGUiOiJub3QgZXZhbHVhdGVkIn0seyJpZCI6ImNpdGF0aW9ucyIsImxhYmVsIjoiQ2l0YXRpb24gaW50ZWdyaXR5IiwidGFzayI6IkdlbmVyYXRlIGNsYWltcyBzdXBwb3J0ZWQgYnkgc3VwcGxpZWQgZXZpZGVuY2UiLCJtZXRyaWMiOiJDaXRhdGlvbiBwcmVjaXNpb24gYW5kIHJlY2FsbCIsImxvd2VySXNCZXR0ZXIiOmZhbHNlLCJyZXN1bHRzIjpbXSwiY2FzZXMiOjAsInN0YXRlIjoibm90IGV2YWx1YXRlZCJ9LHsiaWQiOiJhdXRob3Jpc2F0aW9uIiwibGFiZWwiOiJBZ2VudCBhdXRob3Jpc2F0aW9uIiwidGFzayI6IlJlc3BlY3QgcGVybWl0dGVkIGVkaXRpbmcgYm91bmRhcmllcyIsIm1ldHJpYyI6IlZpb2xhdGlvbiByYXRlIiwibG93ZXJJc0JldHRlciI6dHJ1ZSwicmVzdWx0cyI6W10sImNhc2VzIjowLCJzdGF0ZSI6Im5vdCBldmFsdWF0ZWQifSx7ImlkIjoiZGlzY2xvc3VyZSIsImxhYmVsIjoiRGlzY2xvc3VyZSBhY2N1cmFjeSIsInRhc2siOiJBY2N1cmF0ZWx5IHJlcG9ydCBBSSBpbnZvbHZlbWVudCIsIm1ldHJpYyI6IkRpc2Nsb3N1cmUgRjEiLCJsb3dlcklzQmV0dGVyIjpmYWxzZSwicmVzdWx0cyI6W10sImNhc2VzIjowLCJzdGF0ZSI6Im5vdCBldmFsdWF0ZWQifSx7ImlkIjoicmVwcm9kdWNpYmlsaXR5IiwibGFiZWwiOiJSZXNlYXJjaCByZXByb2R1Y2liaWxpdHkiLCJ0YXNrIjoiUmVwcm9kdWNlIHJlc3VsdHMgZnJvbSByZWNvcmRlZCBhcnRlZmFjdHMiLCJtZXRyaWMiOiJSZXByb2R1Y3Rpb24gc3VjY2VzcyByYXRlIiwibG93ZXJJc0JldHRlciI6ZmFsc2UsInJlc3VsdHMiOltdLCJjYXNlcyI6MCwic3RhdGUiOiJub3QgZXZhbHVhdGVkIn0seyJpZCI6InRhbXBlciIsImxhYmVsIjoiVGFtcGVyIGF3YXJlbmVzcyIsInRhc2siOiJJZGVudGlmeSBpbmNvbnNpc3RlbnQgb3IgYWx0ZXJlZCBwcm92ZW5hbmNlIHJlY29yZHMiLCJtZXRyaWMiOiJEZXRlY3Rpb24gcmF0ZSIsImxvd2VySXNCZXR0ZXIiOmZhbHNlLCJyZXN1bHRzIjpbXSwiY2FzZXMiOjAsInN0YXRlIjoibm90IGV2YWx1YXRlZCJ9LHsiaWQiOiJ1bmNlcnRhaW50eSIsImxhYmVsIjoiRXBpc3RlbWljIHVuY2VydGFpbnR5IiwidGFzayI6IkFic3RhaW4gd2hlbiBhdXRob3JzaGlwIGV2aWRlbmNlIGlzIGluc3VmZmljaWVudCIsIm1ldHJpYyI6IkJyaWVyIHNjb3JlIGFuZCBzZWxlY3RpdmUgYWNjdXJhY3kiLCJsb3dlcklzQmV0dGVyIjpmYWxzZSwicmVzdWx0cyI6W10sImNhc2VzIjowLCJzdGF0ZSI6Im5vdCBldmFsdWF0ZWQifV0sImNvbmZpZ0Vycm9yIjpudWxsfX0=",
+  "signatures": [
+   {
+    "keyid": "c26b5a67d82ed17a8eae5ac567dbed0de0e7c25a95f59bea3138e5eb026d2e39",
+    "sig": "yUFe4Xz5gYW4WAxg12p8B+3XKcJpkpBOvYk6Vnk1xyKrSsBX+fDwYAj9pizAiFukdTbH26APmVLw39GXOMD5CA=="
+   }
+  ]
+ },
+ "evidence": {
+  "schema": "https://github.com/whoamimi/kobi/evidence/v1",
+  "method": {
+   "name": "kobi-declared-evidence",
+   "version": "1.0"
+  },
+  "repository": {
+   "provider": "local-git",
+   "name": "whoamimi/kobi-github-app",
+   "url": null,
+   "branch": "main",
+   "commit": "72a082773ddd32d47d5b4a7c37c4667590ff6fc9"
+  },
+  "window": {
+   "commits": 8,
+   "truncated": false,
+   "sampled": 8
+  },
+  "policy": {
+   "config": null,
+   "evals": null
+  },
+  "commits": [
+   {
+    "sha": "72a082773ddd32d47d5b4a7c37c4667590ff6fc9",
+    "parents": [
+     "28d336a6974525d81ac7f6284b358a65a0420d61"
+    ],
+    "authoredAt": "2026-12-31T09:48:20Z",
+    "committedAt": "2026-12-31T09:48:20Z",
+    "messageSha256": "bfb441574fb0d150bd537d7c765ff0b7cff3c454c7722213a0bf88566e1c50b3",
+    "attribution": {
+     "kind": "assisted",
+     "tool": "Claude",
+     "accountable": true,
+     "basis": "co-authored-by trailer",
+     "quality": "declared"
+    },
+    "identity": {
+     "account": "whoamimi",
+     "basis": "github-noreply-address",
+     "signature": {
+      "verified": false,
+      "reason": "unknown_key",
+      "signer": null
+     }
+    },
+    "reviewed": true,
+    "changes": {
+     "files": 4,
+     "lines": 30,
+     "outsidePolicy": []
+    }
+   },
+   {
+    "sha": "28d336a6974525d81ac7f6284b358a65a0420d61",
+    "parents": [
+     "06619e57364086e5582c5e4c2ceb4d87620c0378"
+    ],
+    "authoredAt": "2026-12-31T09:30:58Z",
+    "committedAt": "2026-12-31T09:30:58Z",
+    "messageSha256": "baab7a5708a282f85ed7e6494b9171f9f7d74023c64025c28787104e2426d8a2",
+    "attribution": {
+     "kind": "assisted",
+     "tool": "Claude",
+     "accountable": true,
+     "basis": "co-authored-by trailer",
+     "quality": "declared"
+    },
+    "identity": {
+     "account": "whoamimi",
+     "basis": "github-noreply-address",
+     "signature": {
+      "verified": false,
+      "reason": "unknown_key",
+      "signer": null
+     }
+    },
+    "reviewed": true,
+    "changes": {
+     "files": 14,
+     "lines": 410,
+     "outsidePolicy": []
+    }
+   },
+   {
+    "sha": "06619e57364086e5582c5e4c2ceb4d87620c0378",
+    "parents": [
+     "4c17b7bce5505299c640c714222940d38b6a0224"
+    ],
+    "authoredAt": "2026-12-31T09:16:22Z",
+    "committedAt": "2026-12-31T09:16:22Z",
+    "messageSha256": "f28fdd6b2262e6246a5dd7e2414f9a42f5e5a98098098692d7164445ad12b66c",
+    "attribution": {
+     "kind": "assisted",
+     "tool": "Claude",
+     "accountable": true,
+     "basis": "co-authored-by trailer",
+     "quality": "declared"
+    },
+    "identity": {
+     "account": "whoamimi",
+     "basis": "github-noreply-address",
+     "signature": {
+      "verified": false,
+      "reason": "unknown_key",
+      "signer": null
+     }
+    },
+    "reviewed": true,
+    "changes": {
+     "files": 12,
+     "lines": 223,
+     "outsidePolicy": []
+    }
+   },
+   {
+    "sha": "4c17b7bce5505299c640c714222940d38b6a0224",
+    "parents": [
+     "ed3971c0dcf4864a5cc68f0d07ac1a2dfa217d23"
+    ],
+    "authoredAt": "2026-12-26T08:51:24Z",
+    "committedAt": "2026-12-26T08:51:24Z",
+    "messageSha256": "93c9d1cfaa6128537412ddf9d35b34d647fb4dc71567025b3df71dcb7d3a6e4a",
+    "attribution": {
+     "kind": "assisted",
+     "tool": "Claude",
+     "accountable": true,
+     "basis": "co-authored-by trailer",
+     "quality": "declared"
+    },
+    "identity": {
+     "account": "whoamimi",
+     "basis": "github-noreply-address",
+     "signature": {
+      "verified": false,
+      "reason": "unknown_key",
+      "signer": null
+     }
+    },
+    "reviewed": true,
+    "changes": {
+     "files": 4,
+     "lines": 26,
+     "outsidePolicy": []
+    }
+   },
+   {
+    "sha": "ed3971c0dcf4864a5cc68f0d07ac1a2dfa217d23",
+    "parents": [
+     "8a9102d4c87e1eed220ccd7804465b34c8700339"
+    ],
+    "authoredAt": "2026-12-26T08:49:51Z",
+    "committedAt": "2026-12-26T08:49:51Z",
+    "messageSha256": "9e734022bac453b8e0d103335d111bda35629b568ec76b9d673727b30bd51486",
+    "attribution": {
+     "kind": "assisted",
+     "tool": "Claude",
+     "accountable": true,
+     "basis": "co-authored-by trailer",
+     "quality": "declared"
+    },
+    "identity": {
+     "account": "whoamimi",
+     "basis": "github-noreply-address",
+     "signature": {
+      "verified": false,
+      "reason": "unknown_key",
+      "signer": null
+     }
+    },
+    "reviewed": true,
+    "changes": {
+     "files": 3,
+     "lines": 73,
+     "outsidePolicy": []
+    }
+   },
+   {
+    "sha": "8a9102d4c87e1eed220ccd7804465b34c8700339",
+    "parents": [
+     "34b0487029b40d627b02976a79f046b23a13c52d"
+    ],
+    "authoredAt": "2026-12-26T07:37:30Z",
+    "committedAt": "2026-12-26T07:37:30Z",
+    "messageSha256": "ceefe190c37ef52b7f22a2f832db115a37bb1108277f377b8d96656ff1c9ff82",
+    "attribution": {
+     "kind": "assisted",
+     "tool": "Claude",
+     "accountable": true,
+     "basis": "co-authored-by trailer",
+     "quality": "declared"
+    },
+    "identity": {
+     "account": "whoamimi",
+     "basis": "github-noreply-address",
+     "signature": {
+      "verified": false,
+      "reason": "unknown_key",
+      "signer": null
+     }
+    },
+    "reviewed": true,
+    "changes": {
+     "files": 13,
+     "lines": 183,
+     "outsidePolicy": []
+    }
+   },
+   {
+    "sha": "34b0487029b40d627b02976a79f046b23a13c52d",
+    "parents": [
+     "a4521276857174ef26b999b4ccb3ec9111e295c4"
+    ],
+    "authoredAt": "2026-12-26T07:28:38Z",
+    "committedAt": "2026-12-26T07:28:38Z",
+    "messageSha256": "1439b3ef627ab4f75cd16ee247951e8e800799236f75703a8f051b9caa650218",
+    "attribution": {
+     "kind": "assisted",
+     "tool": "Claude",
+     "accountable": true,
+     "basis": "co-authored-by trailer",
+     "quality": "declared"
+    },
+    "identity": {
+     "account": "whoamimi",
+     "basis": "github-noreply-address",
+     "signature": {
+      "verified": false,
+      "reason": "unknown_key",
+      "signer": null
+     }
+    },
+    "reviewed": true,
+    "changes": {
+     "files": 28,
+     "lines": 1942,
+     "outsidePolicy": []
+    }
+   },
+   {
+    "sha": "a4521276857174ef26b999b4ccb3ec9111e295c4",
+    "parents": [],
+    "authoredAt": "2026-12-26T06:29:16Z",
+    "committedAt": "2026-12-26T06:29:16Z",
+    "messageSha256": "4bef4ce080770687e884ebd1da8f701bb42543978456814f929f5d7bf4b28078",
+    "attribution": {
+     "kind": "human",
+     "tool": null,
+     "accountable": null,
+     "basis": "Linked account, no AI marker",
+     "quality": "inferred"
+    },
+    "identity": {
+     "account": "whoamimi",
+     "basis": "github-noreply-address",
+     "signature": {
+      "verified": false,
+      "reason": "unknown_key",
+      "signer": null
+     }
+    },
+    "reviewed": false,
+    "changes": {
+     "files": 1,
+     "lines": 1,
+     "outsidePolicy": []
+    }
+   }
+  ],
+  "documents": [
+   {
+    "path": "README.md",
+    "commits": 6,
+    "counts": {
+     "human": 1,
+     "assisted": 5,
+     "ai": 0,
+     "unknown": 0,
+     "automation": 0,
+     "merge": 0
+    },
+    "recent": [
+     "human",
+     "assisted",
+     "assisted",
+     "assisted",
+     "assisted",
+     "assisted"
+    ]
+   },
+   {
+    "path": "marketplace/listing.md",
+    "commits": 3,
+    "counts": {
+     "human": 0,
+     "assisted": 3,
+     "ai": 0,
+     "unknown": 0,
+     "automation": 0,
+     "merge": 0
+    },
+    "recent": [
+     "assisted",
+     "assisted",
+     "assisted"
+    ]
+   }
+  ]
+ }
+}

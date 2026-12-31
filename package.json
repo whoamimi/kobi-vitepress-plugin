@@ -1,0 +1,39 @@
+{
+  "name": "vitepress-plugin-kobi",
+  "version": "0.1.0",
+  "description": "Kobi contribution certificates, badges and AI-use statements for VitePress sites.",
+  "license": "MIT",
+  "repository": "github:whoamimi/kobi-vitepress-plugin",
+  "keywords": [
+    "vitepress",
+    "vitepress-plugin",
+    "provenance",
+    "certificate",
+    "ai-disclosure"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vitepress dev test/fixtures/site",
+    "test": "node --test test/*.test.js"
+  },
+  "peerDependencies": {
+    "vitepress": "^1.0.0 || ^2.0.0-alpha.1"
+  },
+  "devDependencies": {
+    "@mdit-vue/plugin-frontmatter": "^4.0.0",
+    "markdown-it": "^14.5.0",
+    "vitepress": "^1.6.4"
+  }
+}
