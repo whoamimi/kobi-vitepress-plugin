@@ -75,10 +75,10 @@ export function card(c, download) {
     ['Cryptographic integrity: is it unaltered?', 'Verified', 'The signature and the evidence matched when this page was built. Whether it has been revoked was not checked.'],
     ['Identity: whose credentials made the commits?', IDENTITY[identity.status], `${identity.signedByCommitter + identity.signedByPlatform} of ${identity.commits} commits. A signature does not show who wrote the content.`],
     ['Attribution: who or what made the contributions?', split(made.humanShare),
-      `${made.confidence} confidence${low !== high ? `, or ${low}% to ${high}% human once unattributed commits are allowed for` : ''}. Commits: ${counts.human} human, ${counts.assisted} AI-assisted, ${counts.ai} by AI agents, ${counts.unknown} unattributed. ${made.limitations.join(' ')}`],
+      `${made.confidence} confidence${low !== high ? `, or ${low}% to ${high}% human once unattributed commits are allowed for` : ''}. Commits: ${counts.human} human, ${counts.assisted} AI-assisted, ${counts.ai} by AI agents, ${counts.unknown} unattributed. ${c.window.truncated ? `Only the latest ${c.window.commits} commits were read. ` : ''}${made.limitations.join(' ')}`],
     ['Factual correctness: is the content right?', 'Not evaluated'],
     ['Traceability: can the history be followed?', trace.score === null ? 'No score' : `${trace.score.toFixed(1)} of 10`, trace.status]
   ])}<p class="kobi-note">Each answer stands alone. A valid signature does not make the content correct, original or human-made.</p>${
     c.repository.provider === 'local-git' ? '<p class="kobi-note">Made from a local checkout. Nobody has confirmed the repository’s name.</p>' : ''
-  }<p class="kobi-note">Commit ${esc(c.repository.commit?.slice(0, 7) ?? 'none')}${download ? ` · <a href="${esc(download)}" download>Download the certificate</a> to verify it yourself` : ''}</p></section>\n`;
+  }<p class="kobi-note">Commit ${esc(c.repository.commit?.slice(0, 7) ?? 'none')}${c.repository.branch ? ` on ${esc(c.repository.branch)}` : ''}${download ? ` · <a href="${esc(download)}" download>Download the certificate</a> to verify it yourself` : ''}</p></section>\n`;
 }

@@ -103,7 +103,7 @@ The plugin works offline, so it cannot tell whether a certificate was revoked, a
 | `pill` | `'stated'` | `'stated'`: pages with `aiUse`. `'all'`: every page, with "Not stated" where it is missing. `false`: none |
 | `serviceUrl` | `https://kobi-github-app.vercel.app` | Address of the Kobi service that draws badges |
 
-With `pill: 'all'`, put `kobi: false` in a page's frontmatter to leave it out. Home pages never have a pill.
+With `pill: 'all'`, put `kobi: false` in a page's frontmatter to leave it out. Only pages with VitePress's usual `doc` layout have a pill, so home pages never do.
 
 Set `sitemap.hostname` in your VitePress configuration, so that links to your own site do not count as sources. Labels are in English only.
 

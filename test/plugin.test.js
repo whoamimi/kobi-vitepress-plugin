@@ -126,6 +126,56 @@ test('sources are other sites, each page once, without paid links', async () => 
   assert.match(html, /<dt>Sources linked<\/dt><dd>2<\/dd>/);
 });
 
+test('links in comments do not count, and one page counts once however it is written', async () => {
+  const page = `---\naiUse: none\n---\n<!-- <a href="https://draft.test">x</a> -->\n\n[a](https://A.test/x) [b](https://a.test/x) [c](https://a.test/x?a=1&b=2) <a href="https://a.test/x?a=1&amp;b=2">d</a> <a href=https://b.test>e</a> <a rel=sponsored href=https://c.test>f</a>`;
+  assert.match((await render(page)).html, /<dt>Sources linked<\/dt><dd>3<\/dd>/);
+});
+
+test('the date is the one written, in any time zone', async () => {
+  const zone = process.env.TZ;
+  try {
+    for (process.env.TZ of ['Australia/Sydney', 'America/Los_Angeles']) {
+      for (const date of ['2026-12-31', '"2026-12-31"', 'Dec 31, 2026', '"2026-12-31 08:00"', '"2026-12-31T08:00:00+11:00"']) {
+        const { html } = await render(`---\naiUse: none\ndate: ${date}\n---\n# A`);
+        assert.match(html, /<dd>31 Dec 2026<\/dd>/, `${date} in ${process.env.TZ}`);
+      }
+    }
+  } finally {
+    if (zone === undefined) delete process.env.TZ;
+    else process.env.TZ = zone;
+  }
+  for (const date of ['2026', 'soon', 'true']) {
+    assert.doesNotMatch((await render(`---\naiUse: none\ndate: ${date}\n---\n# A`)).html, /Published/);
+  }
+});
+
+test('a card says which branch and how much of the history it covers', async () => {
+  const page = fence('certificate: /c.json');
+  const whole = (await render(page, { options: { publicKeys: [pem] } })).html;
+  assert.match(whole, /Commit 72a0827 on main/);
+  assert.doesNotMatch(whole, /Only the latest/);
+  const part = await render(page, issue((c) => { c.window = { commits: 300, truncated: true, sampled: 100 }; }));
+  assert.match(part.html, /Only the latest 300 commits were read\./);
+});
+
+test('the download link follows a base from the command line', async () => {
+  const config = withKobi({ base: '/docs/', vite: { plugins: ['mine'], define: {} } }, { publicKeys: [pem] });
+  assert.deepEqual([config.vite.plugins[0], config.vite.define], ['mine', {}]);
+  const md = new MarkdownIt().use(frontmatterPlugin);
+  await config.markdown.config(md);
+  const link = () => /href="([^"]*)" download/.exec(md.render(fence('certificate: /kobi-certificate.json'), { path: join(site, 'a.md'), relativePath: 'a.md' }))[1];
+  assert.equal(link(), '/docs/kobi-certificate.json');
+  config.vite.plugins[1].configResolved({ base: '/other/' });
+  assert.equal(link(), '/other/kobi-certificate.json');
+});
+
+test('a configuration can be a function or a promise', async () => {
+  const made = await withKobi(async ({ mode }) => ({ title: mode }))({ mode: 'T' });
+  assert.equal(made.title, 'T');
+  assert.equal((await withKobi(Promise.resolve({ title: 'P' }))).title, 'P');
+  assert.ok(made.markdown.config);
+});
+
 test('the rest of the configuration is kept', async () => {
   let called = false;
   const config = withKobi({ title: 'T', head: [['meta', {}]], markdown: { lineNumbers: true, config: () => { called = true; } } });

@@ -8,23 +8,31 @@ export { verifyBundle };
 const SHOW = ['full', 'score', 'human', 'attribution', 'provenance', 'citations', 'authorisation', 'disclosure', 'reproducibility', 'tamper', 'uncertainty'];
 const REPOSITORY = /^[\w-]+\/[\w.-]+$/;
 
-/** Adds Kobi to a VitePress configuration. */
+/** Adds Kobi to a VitePress configuration, which can also be a promise or a function, as in VitePress. */
 export function withKobi(config, options = {}) {
+  if (typeof config === 'function') return async (...args) => withKobi(await config(...args), options);
+  if (typeof config?.then === 'function') return config.then((c) => withKobi(c, options));
+  const site = { base: config.base ?? '/' };
   return {
     ...config,
     head: [...(config.head ?? []), ['style', {}, CSS]],
+    vite: {
+      ...config.vite,
+      // The command line can set another base than the configuration.
+      plugins: [...(config.vite?.plugins ?? []), { name: 'kobi', configResolved: ({ base }) => { site.base = base; } }]
+    },
     markdown: {
       ...config.markdown,
       config: async (md) => {
         await config.markdown?.config?.(md);
-        md.use(kobiMarkdown, { base: config.base, hostname: config.sitemap?.hostname, ...options });
+        md.use(kobiMarkdown, { site, hostname: config.sitemap?.hostname, ...options });
       }
     }
   };
 }
 
 function kobiMarkdown(md, options) {
-  const { repository, publicKeys = [], pill: pills = 'stated', base = '/', hostname } = options;
+  const { repository, publicKeys = [], pill: pills = 'stated', site, hostname } = options;
   const serviceUrl = (options.serviceUrl ?? 'https://kobi-github-app.vercel.app').replace(/\/+$/, '');
   if (!['stated', 'all', false].includes(pills)) throw new Error("[kobi] The pill option must be 'stated', 'all' or false");
 
@@ -70,7 +78,7 @@ function kobiMarkdown(md, options) {
     if (expected && signed.repository.name.toLowerCase() !== expected.toLowerCase()) {
       throw new Error(`${path} is for ${signed.repository.name}, not ${expected}`);
     }
-    return card(signed, isPublic && encodeURI(base.replace(/\/$/, '') + path));
+    return card(signed, isPublic && encodeURI(site.base.replace(/\/$/, '') + path));
   }
 
   if (!pills) return;
@@ -84,8 +92,7 @@ function kobiMarkdown(md, options) {
     if (frontmatter.kobi === false || layout !== 'doc' || (aiUse === undefined && pills !== 'all')) return;
 
     const token = new state.Token('html_block', '', 0);
-    const published = frontmatter.date && !Number.isNaN(Date.parse(frontmatter.date)) ? frontmatter.date : null;
-    token.content = pill({ aiUse, sources: countSources(state.tokens, hostname), published });
+    token.content = pill({ aiUse, sources: countSources(state.tokens, hostname), published: day(frontmatter.date) });
     const title = state.tokens.findIndex((t) => t.type === 'heading_close' && t.tag === 'h1');
     state.tokens.splice(title + 1, 0, token); // Below the title, or first when there is none.
   });
@@ -102,6 +109,15 @@ function parse(text) {
   return args;
 }
 
+/** The day that a page's frontmatter gives, whatever the time zone of the computer that builds the site. */
+function day(value) {
+  if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value;
+  if (typeof value !== 'string') return null;
+  const written = /^\d{4}-\d\d-\d\d/.exec(value.trim())?.[0];
+  const time = [written ?? `${value} UTC`, value].map((v) => Date.parse(v)).find((t) => !Number.isNaN(t));
+  return time === undefined ? null : new Date(time);
+}
+
 /** Counts the different pages on other sites that a page links to, leaving out paid links, as Kobi for WordPress does. */
 function countSources(tokens, hostname) {
   const host = (url) => new URL(url).hostname.replace(/^www\./, '');
@@ -110,14 +126,15 @@ function countSources(tokens, hostname) {
   const add = (href, rel) => {
     const url = href?.trim().replace(/^\/\//, 'https://');
     if (!url || !/^https?:/i.test(url) || !URL.canParse(url) || host(url) === own || /\bsponsored\b/i.test(rel ?? '')) return;
-    pages.add(url.replace(/^https?:\/\/|\/?(#.*)?$/gi, ''));
+    const { host: site, pathname, search } = new URL(url);
+    pages.add(site + pathname.replace(/\/$/, '') + search);
   };
   for (const token of tokens.flatMap((t) => [t, ...(t.children ?? [])])) {
     if (token.type === 'link_open') add(token.attrGet('href'), token.attrGet('rel'));
     if (token.type === 'html_inline' || token.type === 'html_block') {
-      for (const [tag] of token.content.matchAll(/<a\s[^>]*>/gi)) {
-        const attr = (name) => new RegExp(`\\s${name}\\s*=\\s*["']([^"']*)["']`, 'i').exec(tag)?.[1];
-        add(attr('href'), attr('rel'));
+      for (const [tag] of token.content.replace(/<!--[^]*?(-->|$)/g, '').matchAll(/<a\s[^>]*>/gi)) {
+        const attr = (name) => new RegExp(`\\s${name}\\s*=\\s*("[^"]*"|'[^']*'|[^\\s"'>]+)`, 'i').exec(tag)?.[1].replace(/^["']|["']$/g, '');
+        add(attr('href')?.replaceAll('&amp;', '&'), attr('rel'));
       }
     }
   }
