@@ -55,7 +55,7 @@ Badges are live images from the Kobi service, so it receives your visitors' IP a
 
 ## Size
 
-The pill and badges follow the font size of the text around them. The pill's text is half that size, in the same typeface, and a badge is twice that size in height, which is half of its original size. The words in a badge are part of the image, so they keep their own typeface and are very small: `show: score` or `show: human` is the easiest to read.
+The pill and badges follow the font size of the text around them. The pill's text is half that size, in the same typeface. A badge has the same design and height as the pill: 38 pixels next to 16-pixel text. In a column narrower than the badge, it shrinks to fit. The words in a badge are part of the image, so they keep their own typeface.
 
 To change a size, set it in your theme's CSS:
 

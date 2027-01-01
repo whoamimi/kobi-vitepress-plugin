@@ -58,7 +58,7 @@ test('a card answers the four questions separately', async () => {
   assert.match(html, /is it unaltered\?<\/dt><dd>Verified</);
   assert.match(html, /revoked was not checked/);
   assert.match(html, /whose credentials made the commits\?<\/dt><dd>No commit has a verified signature</);
-  assert.match(html, /who or what made the contributions\?<\/dt><dd>Human 56% · AI 44%</);
+  assert.match(html, /who or what made the contributions\?<\/dt><dd>Human 56% · AI 44%, by declared evidence</);
   assert.match(html, /is the content right\?<\/dt><dd>Not evaluated</);
   assert.match(html, /Nobody has confirmed the repository/);
   assert.doesNotMatch(html, /Download/); // The file is not published with the site.
@@ -90,6 +90,15 @@ test('a history without enough evidence has no share or score', async () => {
   }));
   assert.match(html, /<dd>Not enough evidence<\/dd>/);
   assert.match(html, /<dd>No score<\/dd>/);
+});
+
+test('unattributed commits make the share a range, and a good score is called traceable', async () => {
+  const { html } = await render(fence('certificate: /c.json'), issue((c) => {
+    Object.assign(c.trust.contributionAttribution, { humanShare: 0.92, humanShareRange: { low: 0.86, high: 0.925 } });
+    Object.assign(c.traceability, { score: 8.7, status: 'Certified' });
+  }));
+  assert.match(html, /<dd>Human 86-93% · AI 7-14%, by declared evidence</);
+  assert.match(html, /<dd>8\.7 of 10<\/dd><p>Traceable</);
 });
 
 test('badges follow the theme and the service address', async () => {
@@ -197,11 +206,11 @@ test('a content loader, which renders without a page, leaves out pills and cards
 
 test('verifyBundle is exported', () => assert.equal(verifyBundle(bundle, [pem]).authentic, true));
 
-test('the pill and badges are half size, and follow the font size around them', () => {
+test('the pill and badges are small, and follow the font size around them', () => {
   const rules = CSS.split('\n').filter((line) => /^\.kobi-(pill|badge)/.test(line)).join('\n');
   assert.match(rules, /\.kobi-pill\{[^}]*font-size:\.5em/);
   assert.match(rules, /\.kobi-pill dt,\.kobi-pill dd\{font-size:1em\}/);
-  assert.match(rules, /\.kobi-badge img\{[^}]*height:2em/);
-  // Only the hairline between the pill's facts stays in pixels
+  assert.match(rules, /\.kobi-badge img\{[^}]*height:2\.375em/);
+  // Only the hairline between the pill's facts is in pixels
   assert.deepEqual(rules.match(/[\d.]+(px|rem|vw)/g), ['1.5px']);
 });

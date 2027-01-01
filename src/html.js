@@ -1,16 +1,19 @@
-const MASCOT = '<svg class="kobi-mascot" viewBox="0 0 104 112" aria-hidden="true"><g fill="none" stroke="#081028" stroke-width="8"><circle cx="50" cy="26" r="21"/><circle cx="74.7" cy="44" r="21"/><circle cx="65.3" cy="73" r="21"/><circle cx="34.7" cy="73" r="21"/><circle cx="25.3" cy="44" r="21"/></g><g fill="#F2F6FF"><circle cx="50" cy="26" r="21"/><circle cx="74.7" cy="44" r="21"/><circle cx="65.3" cy="73" r="21"/><circle cx="34.7" cy="73" r="21"/><circle cx="25.3" cy="44" r="21"/><circle cx="50" cy="52" r="26"/></g><path d="M41 46Q38 52 41 58M59 46Q62 52 59 58" fill="none" stroke="#081028" stroke-width="4" stroke-linecap="round"/></svg>';
+const MASCOT = '<svg class="kobi-mascot" viewBox="0 -.5 100 100" aria-hidden="true"><g fill="none" stroke="#081028" stroke-width="8"><circle cx="50" cy="26" r="21"/><circle cx="74.7" cy="44" r="21"/><circle cx="65.3" cy="73" r="21"/><circle cx="34.7" cy="73" r="21"/><circle cx="25.3" cy="44" r="21"/></g><g fill="#F2F6FF"><circle cx="50" cy="26" r="21"/><circle cx="74.7" cy="44" r="21"/><circle cx="65.3" cy="73" r="21"/><circle cx="34.7" cy="73" r="21"/><circle cx="25.3" cy="44" r="21"/><circle cx="50" cy="52" r="26"/></g><path d="M41 46Q38 52 41 58M59 46Q62 52 59 58" fill="none" stroke="#081028" stroke-width="4" stroke-linecap="round"/></svg>';
+// The avatar of the pill, as in Kobi's badges. The flower is in the middle of the picture.
+const MARK = '<svg class="kobi-mark" viewBox="-50 -50 100 100" aria-hidden="true"><linearGradient id="kobi-mark" x2="0" y2="1"><stop stop-color="#1A85F9"/><stop offset=".4" stop-color="#0552F8"/><stop offset="1" stop-color="#013DEC"/></linearGradient><g class="kobi-light"><path fill="url(#kobi-mark)" d="M-23.2-28.7A23.6 23.6 0 0 1 23.2-28.7 23.6 23.6 0 0 1 37.9 15.3 23.6 23.6 0 0 1 0 41.7 23.6 23.6 0 0 1-37.9 15.3 23.6 23.6 0 0 1-23.2-28.7Z"/><g stroke="#fff"><g fill="none" stroke-width="7" stroke-linecap="round"><path d="M-14-7.5Q-4 2.4-14 12.3"/><path d="M14-7.5Q4 2.4 14 12.3"/></g></g></g><g class="kobi-dark" fill="#F2F5FF" stroke="#F2F5FF"><path fill="none" stroke-width="9" stroke-linejoin="round" d="M-19-22.9A19.1 19.1 0 1 1 19-22.9 19.1 19.1 0 1 1 31.5 13.1 19.1 19.1 0 1 1 0 34.7 19.1 19.1 0 1 1-31.5 13.1 19.1 19.1 0 1 1-19-22.9Z"/><g fill="none" stroke-width="7" stroke-linecap="round"><path d="M-14-7.5Q-4 2.4-14 12.3"/><path d="M14-7.5Q4 2.4 14 12.3"/></g></g></svg>';
 
 // The pill and badges are sized in em, so they follow the font size of the text around them: the pill's text is
-// half of it, and a badge, drawn 65px high for 16px text, is shown at half that. The certificate card is for reading.
+// half of it, and a badge is as high as the pill. The pill is the model for every Kobi pill: kobi-github-app, kobi and
+// kobi-wordpress-plugin copy its design. The certificate card is for reading.
 export const CSS = `
 .kobi{--ink:#0b1230;--soft:#46527a;--line:#1752c9;--rule:#d3ddf5;--paper:#fff;box-sizing:border-box;color:var(--ink);background:var(--paper);box-shadow:0 0 0 1px var(--rule);outline:1.5px dashed var(--line);outline-offset:-6px;text-align:start;overflow-wrap:anywhere}
 .dark .kobi{--ink:#f2f5ff;--soft:#a9b6e0;--line:#4d86ff;--rule:#24336f;--paper:#0f1b46}
 .kobi dl,.kobi dt,.kobi dd,.kobi p{margin:0;padding:0}
 .kobi dt{color:var(--soft);font-size:12px;font-weight:500;line-height:1.4}
 .kobi dd{font-weight:700;line-height:1.3}
-.kobi-mascot{flex:none;width:36px;height:39px}
-.kobi-pill{display:flex;width:fit-content;max-width:100%;align-items:center;gap:1em;margin:2.5em 0;padding:.9em 1.6em .9em 1.2em;border-radius:5em;outline-offset:-.5em;font-size:.5em}
-.kobi-pill .kobi-mascot{width:2.4em;height:2.6em}
+.kobi-mascot{flex:none;width:38px;height:38px}
+.kobi-pill{display:flex;width:fit-content;max-width:100%;align-items:center;gap:1em;margin:2.5em 0;padding:.9em 1.6em .9em 1em;border-radius:5em;outline-offset:-.5em;font-size:.5em}
+.kobi-mark{flex:none;width:2.5em;height:2.5em}
 .kobi-pill dl{display:flex;flex-wrap:wrap;gap:.5em 0}
 .kobi-pill dl>div{padding-inline:1em;border-inline-start:1.5px solid var(--line)}
 .kobi-pill dt,.kobi-pill dd{font-size:1em}
@@ -26,8 +29,8 @@ export const CSS = `
 .kobi.kobi-card p{margin:0;line-height:1.5}
 .kobi-card a{color:var(--line);text-decoration:underline}
 .kobi-badge{display:inline-block}
-.kobi-badge img{display:block;width:auto;max-width:100%;height:2em;object-fit:contain}
-.dark .kobi-badge .kobi-light,html:not(.dark) .kobi-badge .kobi-dark{display:none}
+.kobi-badge img{display:block;width:auto;max-width:100%;height:2.375em;object-fit:contain}
+.dark :is(.kobi-badge,.kobi-mark) .kobi-light,html:not(.dark) :is(.kobi-badge,.kobi-mark) .kobi-dark{display:none}
 `;
 
 const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -40,7 +43,7 @@ const rows = (list) => `<dl>${list.map(([term, value, detail]) => `<div><dt>${es
 export const AI_USES = { none: 'None', assisted: 'Assisted', generated: 'Written by AI' };
 
 export function pill({ aiUse, sources, published }) {
-  return `<div v-pre class="kobi kobi-pill" role="group" aria-label="Kobi: about this page">${MASCOT}${rows([
+  return `<div v-pre class="kobi kobi-pill" role="group" aria-label="Kobi: about this page">${MARK}${rows([
     ['AI use, per author', AI_USES[aiUse] ?? 'Not stated'],
     ['Sources linked', sources],
     ...(published ? [['Published', date(published)]] : [])
@@ -59,7 +62,13 @@ export function badge({ serviceUrl, repository, show }) {
 }
 
 const percent = (share) => Math.round(share * 100);
-const split = (share) => (share === null ? 'Not enough evidence' : `Human ${percent(share)}% · AI ${100 - percent(share)}%`);
+const span = (low, high) => (low === high ? `${high}%` : `${low}-${high}%`);
+/** Commits nobody can be named for could be by either, so both sides may be ranges. */
+function split(range) {
+  if (!range) return 'Not enough evidence';
+  const [low, high] = [percent(range.low), percent(range.high)];
+  return `Human ${span(low, high)} · AI ${span(100 - high, 100 - low)}, by declared evidence`;
+}
 const IDENTITY = {
   verified: 'Every commit has a verified signature',
   partially_verified: 'Some commits have a verified signature',
@@ -71,15 +80,14 @@ const IDENTITY = {
 export function card(c, download) {
   const { identityVerification: identity, contributionAttribution: made } = c.trust;
   const { counts, humanShareRange: range } = made;
-  const [low, high] = range ? [percent(range.low), percent(range.high)] : [];
   const trace = c.traceability;
   return `<section v-pre class="kobi kobi-card" aria-label="Kobi certificate for ${esc(c.repository.name)}"><header>${MASCOT}<div><span>Kobi contribution certificate</span><strong>${esc(c.repository.name)}</strong><span>${esc(c.id)}, issued ${date(c.issuedAt)} by ${esc(c.issuer.name)}</span></div></header>${rows([
     ['Cryptographic integrity: is it unaltered?', 'Verified', 'The signature and the evidence matched when this page was built. Whether it has been revoked was not checked.'],
     ['Identity: whose credentials made the commits?', IDENTITY[identity.status], `${identity.signedByCommitter + identity.signedByPlatform} of ${identity.commits} commits. A signature does not show who wrote the content.`],
-    ['Attribution: who or what made the contributions?', split(made.humanShare),
-      `${made.confidence} confidence${low !== high ? `, or ${low}% to ${high}% human once unattributed commits are allowed for` : ''}. Commits: ${counts.human} human, ${counts.assisted} AI-assisted, ${counts.ai} by AI agents, ${counts.unknown} unattributed. ${c.window.truncated ? `Only the latest ${c.window.commits} commits were read. ` : ''}${made.limitations.join(' ')}`],
+    ['Attribution: who or what made the contributions?', split(range),
+      `${made.confidence} confidence. Commits: ${counts.human} human, ${counts.assisted} AI-assisted, ${counts.ai} by AI agents, ${counts.unknown} unattributed. ${c.window.truncated ? `Only the latest ${c.window.commits} commits were read. ` : ''}${made.limitations.join(' ')}`],
     ['Factual correctness: is the content right?', 'Not evaluated'],
-    ['Traceability: can the history be followed?', trace.score === null ? 'No score' : `${trace.score.toFixed(1)} of 10`, trace.status]
+    ['Traceability: can the history be followed?', trace.score === null ? 'No score' : `${trace.score.toFixed(1)} of 10`, trace.status === 'Certified' ? 'Traceable' : trace.status]
   ])}<p class="kobi-note">Each answer stands alone. A valid signature does not make the content correct, original or human-made.</p>${
     c.repository.provider === 'local-git' ? '<p class="kobi-note">Made from a local checkout. Nobody has confirmed the repository’s name.</p>' : ''
   }<p class="kobi-note">Commit ${esc(c.repository.commit?.slice(0, 7) ?? 'none')}${c.repository.branch ? ` on ${esc(c.repository.branch)}` : ''}${download ? ` · <a href="${esc(download)}" download>Download the certificate</a> to verify it yourself` : ''}</p></section>\n`;
