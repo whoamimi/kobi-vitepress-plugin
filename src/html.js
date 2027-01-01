@@ -3,8 +3,8 @@ const MASCOT = '<svg class="kobi-mascot" viewBox="0 -.5 100 100" aria-hidden="tr
 const MARK = '<svg class="kobi-mark" viewBox="-50 -50 100 100" aria-hidden="true"><linearGradient id="kobi-mark" x2="0" y2="1"><stop stop-color="#1A85F9"/><stop offset=".4" stop-color="#0552F8"/><stop offset="1" stop-color="#013DEC"/></linearGradient><g class="kobi-light"><path fill="url(#kobi-mark)" d="M-23.2-28.7A23.6 23.6 0 0 1 23.2-28.7 23.6 23.6 0 0 1 37.9 15.3 23.6 23.6 0 0 1 0 41.7 23.6 23.6 0 0 1-37.9 15.3 23.6 23.6 0 0 1-23.2-28.7Z"/><g stroke="#fff"><g fill="none" stroke-width="7" stroke-linecap="round"><path d="M-14-7.5Q-4 2.4-14 12.3"/><path d="M14-7.5Q4 2.4 14 12.3"/></g></g></g><g class="kobi-dark" fill="#F2F5FF" stroke="#F2F5FF"><path fill="none" stroke-width="9" stroke-linejoin="round" d="M-19-22.9A19.1 19.1 0 1 1 19-22.9 19.1 19.1 0 1 1 31.5 13.1 19.1 19.1 0 1 1 0 34.7 19.1 19.1 0 1 1-31.5 13.1 19.1 19.1 0 1 1-19-22.9Z"/><g fill="none" stroke-width="7" stroke-linecap="round"><path d="M-14-7.5Q-4 2.4-14 12.3"/><path d="M14-7.5Q4 2.4 14 12.3"/></g></g></svg>';
 
 // The pill and badges are sized in em, so they follow the font size of the text around them: the pill's text is
-// half of it, and a badge, drawn 20px high for 16px text, keeps that proportion within the limits of the WordPress
-// plugin. The certificate card is for reading.
+// half of it, and a badge is as high as the pill. The pill is the model for every Kobi pill: kobi-github-app, kobi and
+// kobi-wordpress-plugin copy its design. The certificate card is for reading.
 export const CSS = `
 .kobi{--ink:#0b1230;--soft:#46527a;--line:#1752c9;--rule:#d3ddf5;--paper:#fff;box-sizing:border-box;color:var(--ink);background:var(--paper);box-shadow:0 0 0 1px var(--rule);outline:1.5px dashed var(--line);outline-offset:-6px;text-align:start;overflow-wrap:anywhere}
 .dark .kobi{--ink:#f2f5ff;--soft:#a9b6e0;--line:#4d86ff;--rule:#24336f;--paper:#0f1b46}
@@ -29,7 +29,7 @@ export const CSS = `
 .kobi.kobi-card p{margin:0;line-height:1.5}
 .kobi-card a{color:var(--line);text-decoration:underline}
 .kobi-badge{display:inline-block}
-.kobi-badge img{display:block;width:auto;max-width:100%;height:clamp(18px,1.25em,29px);object-fit:contain}
+.kobi-badge img{display:block;width:auto;max-width:100%;height:2.375em;object-fit:contain}
 .dark :is(.kobi-badge,.kobi-mark) .kobi-light,html:not(.dark) :is(.kobi-badge,.kobi-mark) .kobi-dark{display:none}
 `;
 
