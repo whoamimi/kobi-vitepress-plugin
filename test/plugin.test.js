@@ -197,11 +197,11 @@ test('a content loader, which renders without a page, leaves out pills and cards
 
 test('verifyBundle is exported', () => assert.equal(verifyBundle(bundle, [pem]).authentic, true));
 
-test('the pill and badges are half size, and follow the font size around them', () => {
+test('the pill and badges are small, and follow the font size around them', () => {
   const rules = CSS.split('\n').filter((line) => /^\.kobi-(pill|badge)/.test(line)).join('\n');
   assert.match(rules, /\.kobi-pill\{[^}]*font-size:\.5em/);
   assert.match(rules, /\.kobi-pill dt,\.kobi-pill dd\{font-size:1em\}/);
-  assert.match(rules, /\.kobi-badge img\{[^}]*height:2em/);
-  // Only the hairline between the pill's facts stays in pixels
-  assert.deepEqual(rules.match(/[\d.]+(px|rem|vw)/g), ['1.5px']);
+  assert.match(rules, /\.kobi-badge img\{[^}]*height:clamp\(18px,1\.25em,29px\)/);
+  // Only the hairline between the pill's facts and the limits of a badge are in pixels
+  assert.deepEqual(rules.match(/[\d.]+(px|rem|vw)/g), ['1.5px', '18px', '29px']);
 });
