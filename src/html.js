@@ -60,7 +60,13 @@ export function badge({ serviceUrl, repository, show }) {
 }
 
 const percent = (share) => Math.round(share * 100);
-const split = (share) => (share === null ? 'Not enough evidence' : `Human ${percent(share)}% · AI ${100 - percent(share)}%`);
+const span = (low, high) => (low === high ? `${high}%` : `${low}-${high}%`);
+/** Commits nobody can be named for could be by either, so both sides may be ranges. */
+function split(range) {
+  if (!range) return 'Not enough evidence';
+  const [low, high] = [percent(range.low), percent(range.high)];
+  return `Human ${span(low, high)} · AI ${span(100 - high, 100 - low)}, by declared evidence`;
+}
 const IDENTITY = {
   verified: 'Every commit has a verified signature',
   partially_verified: 'Some commits have a verified signature',
@@ -72,15 +78,14 @@ const IDENTITY = {
 export function card(c, download) {
   const { identityVerification: identity, contributionAttribution: made } = c.trust;
   const { counts, humanShareRange: range } = made;
-  const [low, high] = range ? [percent(range.low), percent(range.high)] : [];
   const trace = c.traceability;
   return `<section v-pre class="kobi kobi-card" aria-label="Kobi certificate for ${esc(c.repository.name)}"><header>${MASCOT}<div><span>Kobi contribution certificate</span><strong>${esc(c.repository.name)}</strong><span>${esc(c.id)}, issued ${date(c.issuedAt)} by ${esc(c.issuer.name)}</span></div></header>${rows([
     ['Cryptographic integrity: is it unaltered?', 'Verified', 'The signature and the evidence matched when this page was built. Whether it has been revoked was not checked.'],
     ['Identity: whose credentials made the commits?', IDENTITY[identity.status], `${identity.signedByCommitter + identity.signedByPlatform} of ${identity.commits} commits. A signature does not show who wrote the content.`],
-    ['Attribution: who or what made the contributions?', split(made.humanShare),
-      `${made.confidence} confidence${low !== high ? `, or ${low}% to ${high}% human once unattributed commits are allowed for` : ''}. Commits: ${counts.human} human, ${counts.assisted} AI-assisted, ${counts.ai} by AI agents, ${counts.unknown} unattributed. ${c.window.truncated ? `Only the latest ${c.window.commits} commits were read. ` : ''}${made.limitations.join(' ')}`],
+    ['Attribution: who or what made the contributions?', split(range),
+      `${made.confidence} confidence. Commits: ${counts.human} human, ${counts.assisted} AI-assisted, ${counts.ai} by AI agents, ${counts.unknown} unattributed. ${c.window.truncated ? `Only the latest ${c.window.commits} commits were read. ` : ''}${made.limitations.join(' ')}`],
     ['Factual correctness: is the content right?', 'Not evaluated'],
-    ['Traceability: can the history be followed?', trace.score === null ? 'No score' : `${trace.score.toFixed(1)} of 10`, trace.status]
+    ['Traceability: can the history be followed?', trace.score === null ? 'No score' : `${trace.score.toFixed(1)} of 10`, trace.status === 'Certified' ? 'Traceable' : trace.status]
   ])}<p class="kobi-note">Each answer stands alone. A valid signature does not make the content correct, original or human-made.</p>${
     c.repository.provider === 'local-git' ? '<p class="kobi-note">Made from a local checkout. Nobody has confirmed the repository’s name.</p>' : ''
   }<p class="kobi-note">Commit ${esc(c.repository.commit?.slice(0, 7) ?? 'none')}${c.repository.branch ? ` on ${esc(c.repository.branch)}` : ''}${download ? ` · <a href="${esc(download)}" download>Download the certificate</a> to verify it yourself` : ''}</p></section>\n`;
