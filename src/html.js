@@ -1,4 +1,6 @@
 const MASCOT = '<svg class="kobi-mascot" viewBox="0 -.5 100 100" aria-hidden="true"><g fill="none" stroke="#081028" stroke-width="8"><circle cx="50" cy="26" r="21"/><circle cx="74.7" cy="44" r="21"/><circle cx="65.3" cy="73" r="21"/><circle cx="34.7" cy="73" r="21"/><circle cx="25.3" cy="44" r="21"/></g><g fill="#F2F6FF"><circle cx="50" cy="26" r="21"/><circle cx="74.7" cy="44" r="21"/><circle cx="65.3" cy="73" r="21"/><circle cx="34.7" cy="73" r="21"/><circle cx="25.3" cy="44" r="21"/><circle cx="50" cy="52" r="26"/></g><path d="M41 46Q38 52 41 58M59 46Q62 52 59 58" fill="none" stroke="#081028" stroke-width="4" stroke-linecap="round"/></svg>';
+// The avatar of the pill, as in Kobi's badges. The flower is in the middle of the picture.
+const MARK = '<svg class="kobi-mark" viewBox="-50 -50 100 100" aria-hidden="true"><linearGradient id="kobi-mark" x2="0" y2="1"><stop stop-color="#1A85F9"/><stop offset=".4" stop-color="#0552F8"/><stop offset="1" stop-color="#013DEC"/></linearGradient><g class="kobi-light"><path fill="url(#kobi-mark)" d="M-23.2-28.7A23.6 23.6 0 0 1 23.2-28.7 23.6 23.6 0 0 1 37.9 15.3 23.6 23.6 0 0 1 0 41.7 23.6 23.6 0 0 1-37.9 15.3 23.6 23.6 0 0 1-23.2-28.7Z"/><g stroke="#fff"><g fill="none" stroke-width="7" stroke-linecap="round"><path d="M-14-7.5Q-4 2.4-14 12.3"/><path d="M14-7.5Q4 2.4 14 12.3"/></g></g></g><g class="kobi-dark" fill="#F2F5FF" stroke="#F2F5FF"><path fill="none" stroke-width="9" stroke-linejoin="round" d="M-19-22.9A19.1 19.1 0 1 1 19-22.9 19.1 19.1 0 1 1 31.5 13.1 19.1 19.1 0 1 1 0 34.7 19.1 19.1 0 1 1-31.5 13.1 19.1 19.1 0 1 1-19-22.9Z"/><g fill="none" stroke-width="7" stroke-linecap="round"><path d="M-14-7.5Q-4 2.4-14 12.3"/><path d="M14-7.5Q4 2.4 14 12.3"/></g></g></svg>';
 
 // The pill and badges are sized in em, so they follow the font size of the text around them: the pill's text is
 // half of it, and a badge, drawn 20px high for 16px text, keeps that proportion within the limits of the WordPress
@@ -10,8 +12,8 @@ export const CSS = `
 .kobi dt{color:var(--soft);font-size:12px;font-weight:500;line-height:1.4}
 .kobi dd{font-weight:700;line-height:1.3}
 .kobi-mascot{flex:none;width:38px;height:38px}
-.kobi-pill{display:flex;width:fit-content;max-width:100%;align-items:center;gap:1em;margin:2.5em 0;padding:.9em 1.6em .9em 1.2em;border-radius:5em;outline-offset:-.5em;font-size:.5em}
-.kobi-pill .kobi-mascot{width:2.5em;height:2.5em}
+.kobi-pill{display:flex;width:fit-content;max-width:100%;align-items:center;gap:1em;margin:2.5em 0;padding:.9em 1.6em .9em 1em;border-radius:5em;outline-offset:-.5em;font-size:.5em}
+.kobi-mark{flex:none;width:2.5em;height:2.5em}
 .kobi-pill dl{display:flex;flex-wrap:wrap;gap:.5em 0}
 .kobi-pill dl>div{padding-inline:1em;border-inline-start:1.5px solid var(--line)}
 .kobi-pill dt,.kobi-pill dd{font-size:1em}
@@ -28,7 +30,7 @@ export const CSS = `
 .kobi-card a{color:var(--line);text-decoration:underline}
 .kobi-badge{display:inline-block}
 .kobi-badge img{display:block;width:auto;max-width:100%;height:clamp(18px,1.25em,29px);object-fit:contain}
-.dark .kobi-badge .kobi-light,html:not(.dark) .kobi-badge .kobi-dark{display:none}
+.dark :is(.kobi-badge,.kobi-mark) .kobi-light,html:not(.dark) :is(.kobi-badge,.kobi-mark) .kobi-dark{display:none}
 `;
 
 const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -41,7 +43,7 @@ const rows = (list) => `<dl>${list.map(([term, value, detail]) => `<div><dt>${es
 export const AI_USES = { none: 'None', assisted: 'Assisted', generated: 'Written by AI' };
 
 export function pill({ aiUse, sources, published }) {
-  return `<div v-pre class="kobi kobi-pill" role="group" aria-label="Kobi: about this page">${MASCOT}${rows([
+  return `<div v-pre class="kobi kobi-pill" role="group" aria-label="Kobi: about this page">${MARK}${rows([
     ['AI use, per author', AI_USES[aiUse] ?? 'Not stated'],
     ['Sources linked', sources],
     ...(published ? [['Published', date(published)]] : [])
